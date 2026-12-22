@@ -1,0 +1,15 @@
+{
+  "name": "apple-photos-trips",
+  "description": "Apple Photos trips reader by Anton Dziatkovskii, packaged as a Claude Code plugin.",
+  "owner": {
+    "name": "Anton Dziatkovskii",
+    "url": "https://github.com/tonydzi"
+  },
+  "plugins": [
+    {
+      "name": "apple-photos-trips",
+      "source": "./",
+      "description": "Where was I and when: read-only Apple Photos metadata grouped into trips."
+    }
+  ]
+}

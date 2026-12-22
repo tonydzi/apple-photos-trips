@@ -1,0 +1,6 @@
+{
+  "name": "apple-photos-trips",
+  "version": "0.1.0",
+  "description": "Read-only Apple Photos metadata reader for AI agents on macOS: probe a library, select photos by bounded date range, GPS radius or UUID, and group them into trips by time gaps and distance. Never exports media, never changes the library. Python stdlib only, no network.",
+  "contextFileName": "skills/apple-photos-trips/SKILL.md"
+}

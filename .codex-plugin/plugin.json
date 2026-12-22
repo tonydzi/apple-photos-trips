@@ -1,0 +1,40 @@
+{
+  "name": "apple-photos-trips",
+  "version": "0.1.0",
+  "description": "Read-only Apple Photos metadata reader for AI agents on macOS: probe a library, select photos by bounded date range, GPS radius or UUID, and group them into trips by time gaps and distance. Never exports media, never changes the library. Python stdlib only, no network.",
+  "author": {
+    "name": "Anton Dziatkovskii",
+    "url": "https://github.com/tonydzi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/tonydzi/apple-photos-trips",
+  "homepage": "https://github.com/tonydzi/apple-photos-trips",
+  "keywords": [
+    "apple-photos",
+    "photos",
+    "macos",
+    "sqlite",
+    "gps",
+    "trips",
+    "travel",
+    "metadata",
+    "privacy"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Apple Photos Trips",
+    "shortDescription": "Where was I and when, from Photos metadata",
+    "longDescription": "Read-only Apple Photos metadata reader for AI agents on macOS: probe a library, select photos by bounded date range, GPS radius or UUID, and group them into trips by time gaps and distance. Never exports media, never changes the library. Python stdlib only, no network.",
+    "developerName": "Anton Dziatkovskii",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "defaultPrompt": [
+      "List my trips between 2024-04-01 and 2024-06-01 from my Photos library, with dates and places."
+    ],
+    "websiteURL": "https://github.com/tonydzi/apple-photos-trips"
+  }
+}

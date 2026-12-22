@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+# never commit a Photos library or query output (it holds locations)
+*.photoslibrary/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+photos*.json
+trips*.json
