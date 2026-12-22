@@ -383,7 +383,7 @@ def main(argv=None):
         args = build_parser().parse_args(argv)
         out = run(args)
         serialized = json.dumps(out, ensure_ascii=False, allow_nan=False)
-    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError) as exc:
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, OverflowError) as exc:
         print(json.dumps(dict(schema=SCHEMA, status='error', error_type=type(exc).__name__, error=str(exc),
                               matched=None, blind_zone='Cannot judge this library'), ensure_ascii=False))
         return 2
