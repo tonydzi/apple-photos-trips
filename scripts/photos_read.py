@@ -98,6 +98,35 @@ def cocoa_to_iso(value, zone):
         return None, None
 
 
+def _positive_number(text):
+    """argparse type for --gap-hours and --split-km: a finite number above zero.
+
+    Rejects the value while the command line is parsed (exit 2), before the library is opened.
+    Does NOT replace the check inside cluster_trips, which guards direct callers. updated: 2026-12-22
+    """
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError('expected a number, got %r' % text)
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError('must be a positive finite number, got %r' % text)
+    return value
+
+
+def _positive_int(text):
+    """argparse type for --min-photos: a whole number from 1 up, refused before the library is opened.
+
+    Does NOT replace the check inside cluster_trips, which guards direct callers. updated: 2026-12-22
+    """
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError('expected a whole number, got %r' % text)
+    if value < 1:
+        raise argparse.ArgumentTypeError('must be 1 or more, got %r' % text)
+    return value
+
+
 def cluster_trips(rows, gap_hours=24.0, split_km=50.0, min_photos=1, zone='UTC'):
     """Group photo rows into trips: runs of photos that are close in time AND in space.
 
@@ -309,7 +338,7 @@ class JsonErrorParser(argparse.ArgumentParser):
 
     Why: argparse normally prints plain text to stderr and exits. main() turns the ValueError into the
     same JSON error object as every other failure, so stdout is JSON for a bad command line too.
-     is unchanged (it still prints the help text and exits 0).
+    --help is unchanged (it still prints the help text and exits 0).
     """
 
     def error(self, message):
@@ -332,11 +361,11 @@ def build_parser():
                    help='keep only assets with valid GPS within KM of the point')
     p.add_argument('--uuid', action='append', default=[], help='exact asset UUID; repeat for several (max 200)')
     p.add_argument('--limit', type=int, default=30, help='rows or trips to show, 1..200 (default 30)')
-    p.add_argument('--gap-hours', type=float, default=24.0,
+    p.add_argument('--gap-hours', type=_positive_number, default=24.0,
                    help='trips: a pause longer than this starts a new trip (default 24)')
-    p.add_argument('--split-km', type=float, default=50.0,
+    p.add_argument('--split-km', type=_positive_number, default=50.0,
                    help='trips: a photo farther than this from the trip centre starts a new trip (default 50)')
-    p.add_argument('--min-photos', type=int, default=1,
+    p.add_argument('--min-photos', type=_positive_int, default=1,
                    help='trips: drop clusters with fewer photos (default 1)')
     p.add_argument('--home', type=float, nargs=3, metavar=('LAT', 'LON', 'KM'),
                    help='trips: mark clusters whose centre is within KM of this point as near_home')
