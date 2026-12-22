@@ -45,6 +45,8 @@ def test_valid_trip_options_reach_library_check(tmp_path, capsys):
     assert report["status"] == "error"
     assert report["matched"] is None
     assert not library.exists()
+    # A parser refusal would also give exit 2, so the proof is that the error is not a usage error.
+    assert not report["error"].startswith("usage:")
 
 
 @pytest.mark.parametrize("value", ["0", "-1", "abc"])
